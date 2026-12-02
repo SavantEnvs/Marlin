@@ -1,0 +1,8 @@
+N1 M306 A0.5 C10 R0.2 F0.1 H0.01*12
+M306
+M486 T5
+M486 S1
+M486 C
+M486 P2
+M117 Status éé message
+M118 A1 E1 hello

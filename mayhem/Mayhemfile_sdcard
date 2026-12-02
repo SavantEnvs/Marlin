@@ -1,0 +1,13 @@
+project: savantenvs/Marlin
+target: sdcard
+
+cmds:
+  - cmd: /mayhem/mayhem/fuzz_sdcard
+    libfuzzer: true
+    timeout: 10
+    # FAT16 seed images are 10-20 KiB; Mayhem's libFuzzer default cap (8192) would truncate them.
+    max_length: 65536
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/sdcard/testsuite
